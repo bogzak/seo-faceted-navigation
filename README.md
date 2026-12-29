@@ -2,7 +2,7 @@
 
 **Can we remove links to sorted pages without hiding products?** This Agent Skill checks catalog filters, sorting and pagination for Google and Yandex. Give it a mockup, a saved crawl or a list of product IDs in page order. It identifies which selections and paths would change and gives the developer a way to test the result.
 
-[Examples](examples/english.md) · [Skill instructions](SKILL.md)
+[Examples](examples/english.md) · [Skill instructions](SKILL.md) · [Browse all SEO skills for Google and Yandex](https://github.com/bogzak/seo-skills)
 
 ## Six cards, four products
 
