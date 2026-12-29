@@ -14,6 +14,21 @@ FROM crawl
 
 Check seed, mode, exclusions, depth, skips and parser coverage too. A completed run can omit an entire family. `strip_params` removes matching keys before recording and requesting URLs. A next link normalized back to its source may be a measurement artifact. Recover the original href or compare an authorized snapshot without stripping. A missing setting is unknown. A fragment may also disappear in normalization.
 
+## Could the parameter rule report a match?
+
+Use the same stable copy for all queries. Read the setting saved with the crawl. `linx rules show` can reflect today's settings. Compare the stored definition as text. Never run SQL taken from an unknown file.
+
+```sql
+SELECT enabled,
+       reproduce_sql = 'SELECT id AS url_id, NULL AS detail FROM urls WHERE 0' AS preview_placeholder
+FROM rules
+WHERE id = 'url-parameters'
+```
+
+- With `enabled = 0` the rule was disabled. No row means the rule is missing from this table. If the export omits the table or a required column, mark the check unavailable.
+- A value of 1 in `preview_placeholder` identifies an older definition that always returned zero rows, even when enabled. Resuming the original 18-rule preview crawl preserves it. A zero excludes only this exact definition. A null value leaves the definition unknown.
+- A stopped crawl can have partial coverage. During resume, saved matches can still belong to an earlier pass. Check the addresses and responses below independently. Use a fresh crawl only with authorization.
+
 ## Which addresses have actual responses?
 
 ```sql
@@ -27,7 +42,7 @@ WHERE u.is_internal = 1
 ORDER BY u.id
 ```
 
-`flagged` means a stored match of `url-parameters`. In this version the rule targets parsed pages with nonempty query strings. Check that the rule ran. Include path facets, skipped URLs, errors and unparsed responses via `urls`. A blocked target may have a link but no observed status or canonical. For raw directives and canonical occurrences see [response and declaration queries](openlinx.md).
+`flagged` means a stored match of `url-parameters`. For a new rc1 crawl, compare it with `parsed = 1` and a nonempty `url_query`. A zero in `flagged` alone cannot establish that the address has no parameters. Include path facets, skipped URLs, errors and unparsed responses via `urls`. A blocked target may have a link but no observed status or canonical. For raw directives and canonical occurrences see [response and declaration queries](openlinx.md).
 
 ## Which transitions were recorded?
 

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.0-rc.7
+
+- Check the saved OpenLinx parameter rule for a disabled setting or a preview definition that always returned zero matches.
+- Verify pagination against recorded links, responses and item IDs when the Issues report is empty.
+
 ## 1.0.0-rc.6
 
 - Verify filter values and the selected items before merging listing URLs that a crawl stored under one key.

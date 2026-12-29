@@ -38,6 +38,16 @@ The expected small backpacks are S1, S2 and S3. The first page at `https://bags.
 
 **Pass condition.** Page two returns 200, keeps size S selected and shows only S3 with no Next link. That gives three of three expected IDs. If the original link sends the visitor back to page one, record the redirect or page behavior before choosing a fix.
 
+## No parameter issues after resuming an old crawl
+
+> OpenLinx reports zero matches for `url-parameters`. Did Next lose the page number?
+
+The shop expects P1, P2 and P3. The first page shows P1 and P2. The recorded Next link targets `/catalog?page=2`. That address returned 200, with `parsed = 1`, `url_query = 'page=2'` and `flagged = 0`. An independent capture of the same response shows P3 and no further link.
+
+**Keep the link.** The [saved rule check](../references/facet-sql.md) returns `enabled = 1` and `preview_placeholder = 1`. The original preview rule could never report a match. Resuming the crawl preserved it. All three expected items are reachable.
+
+**Retest the report.** In an authorized fresh rc1 crawl of just those two pages, keep the page parameter and enable the current rule. Expect one match for page two and the same three items. Removing the parameter would break the route to P3.
+
 ## A returning item or a duplicated card?
 
 > The first two portions show `ABB` and `C`. In one build the last portion shows `AA`, in the next it shows `AB`. Did the repeat disappear?
