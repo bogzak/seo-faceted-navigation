@@ -1,0 +1,4 @@
+interface:
+  display_name: "SEO Faceted Navigation"
+  short_description: "Check catalog filters, pagination and product coverage"
+  default_prompt: "Use $seo-faceted-navigation to identify which filters and catalog pages to keep and how to verify that shoppers can still reach every product."

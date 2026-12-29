@@ -1,0 +1,28 @@
+{
+  "series": {
+    "main": {
+      "start": "/list",
+      "expected": ["A", "B", "C", "D", "E", "F"],
+      "pages": {
+        "/list": {"ids": ["A", "B", "C"], "next": "/list?page=2"},
+        "/list?page=2": {"ids": ["B", "C", "D"], "next": null}
+      }
+    },
+    "price": {
+      "start": "/list?sort=price",
+      "pages": {
+        "/list?sort=price": {"ids": ["D", "A", "F"], "next": "/list?sort=price&page=2"},
+        "/list?sort=price&page=2": {"ids": ["B", "C", "E"], "next": null}
+      }
+    },
+    "red": {
+      "start": "/list/red",
+      "expected": ["B", "F"],
+      "pages": {"/list/red": {"ids": ["B", "F"], "next": null}}
+    }
+  },
+  "cuts": {
+    "page": ["/list?page=2", "/list?sort=price&page=2"],
+    "sort": ["/list?sort=price", "/list?sort=price&page=2"]
+  }
+}
